@@ -652,7 +652,7 @@
 Data Engineer<br>
 Associate<br>
 (DEA-C01) Exam</h1>
-            <p style="font-size: 1.2rem; margin-bottom: 40px;">DEA-C01 includes 242 dynamic questions with customizable count that change each time.</p>
+            <p style="font-size: 1.2rem; margin-bottom: 40px;">DEA-C01 includes 261 dynamic questions with customizable count that change each time.</p>
             
             <div class="setup-container">
                 <div class="setup-box">
@@ -2762,6 +2762,154 @@ D. Increase the processing capacity of Athena queries by allocating more compute
 
 
 
+Q: A company has a data pipeline that uses an Amazon RDS instance, AWS Glue jobs, and an Amazon S3 bucket. The RDS instance and AWS Glue jobs run in a private subnet of a VPC and in the same security group. A user made a change to the security group that prevents the AWS Glue jobs from connecting to the RDS instance. After the change, the security group contains a single rule that allows inbound SSH traffic from a specific IP address. The company must resolve the connectivity issue. Which solution will meet this requirement?
+*A. Add an inbound rule that allows all TCP traffic on all TCP ports. Set the security group as the source.
+B. Add an inbound rule that allows all TCP traffic on all UDP ports. Set the private IP address of the RDS instance as the source.
+C. Add an inbound rule that allows all TCP traffic on all TCP ports. Set the DNS name of the RIDS instance as the source.
+D. Replace the source of the existing SSH rule with the private IP address of the RDS instance. Create an outbound rule with the same source, destination, and protocol as the inbound SSH rule.
+
+
+
+Q: A company uses an organization in AWS Organizations to manage multiple AWS accounts. The company uses an enhanced fanout data stream in Amazon Kinesis Data Streams to receive streaming data from multiple producers. The company runs the data stream in an account named Account A. The company wants to use an AWS Lambda function in an account named Account В to process the data from the data stream. The company creates a Lambda execution role in Account В that has permissions to access data from the data stream in Account A. What additional step must the company take to meet this requirement?
+A. Create a service control policy (SCP) to grant the data stream read access to the cross-account Lambda execution role. Attach the SCP to Account A.
+*B. Add a resource-based policy to the data stream to allow read access for the cross-account Lambda execution role.
+C. Create a service control policy (SCP) to grant the data stream read access to the cross-account Lambda execution role. Attach the SCP to Account B.
+D. Add a resource-based policy to the cross-account Lambda function to grant the data stream read access to the function.
+
+
+
+Q: A company stores information about its subscribers in an Amazon S3 bucket. The company runs an analysis every time a subscriber ends their subscription. The company uses AWS Lambda functions to respond to events from the S3 bucket by performing analyses. The Lambda functions clean data from the S3 bucket and initiate an AWS Glue workflow. The Lambda functions have 128 MB of memory and 512 MB of ephemeral storage. The Lambda functions have a timeout of 15 seconds. All three functions successfully finish running. However, CPU usage is often near 100%, which causes slow performance. The company wants to improve the performance of the functions and reduce the total runtime of the pipeline. Which solution will meet these requirements?
+*A. Increase the memory of the Lambda functions to 512 MB.
+B. Increase the number of retries by using the Maximum Retry Attempts setting.
+C. Configure the Lambda functions to run in the company's VPC.
+D. Increase the timeout value for the Lambda functions from 15 seconds to 30 seconds.
+
+
+
+Q: A data engineer is using an Apache Iceberg framework to build a data lake that contains 100 ТВ of data. The data engineer wants to run AWS Glue Apache Spark jobs that use the Iceberg framework. What combination of steps will meet these requirements? (Choose two.)
+A. Create a key named --conf for an AWS Glue job. Set Iceberg as a value for the --datalake-formats job parameter.
+*B. Specify the path to a specific version of Iceberg by using the -extra-jars job parameter. Set Iceberg as a value for the datalake-formats job parameter.
+*C. Set Iceberg as a value for the --datalake-formats job parameter.
+D. Set the --enable-auto-scaling parameter to true.
+E. Add the --job-bookmark-option: job-bookmark-enable parameter to an AWS Glue job.
+
+
+
+Q: A data engineer is configuring an AWS Glue Apache Spark extract, transform, and load (ETL) job. The job contains a sort-merge join of two large and equally sized DataFrames. The job is failing with the following error: No space left on device. Which solution will resolve the error?
+*A. Use the AWS Glue Spark shuffle manager.
+B. Deploy are Amazon Elastic Block Store (Amazon EBS) volume for the job to use.
+C. Convert the sort-merge join in the job to be a broadcast join.
+D. Convert the DataFrames to DynamicFrames, and perform a DynamicFrame join in the job.
+
+
+
+Q: A company needs to implement a workflow to process transactions. Each transaction goes through multiple levels of validation. Each validation level depends on the preceding validation level. The workflow must either process or reject each transaction within 24-hours. The workflow must run for less than 24 hours total. Which solution will meet these requirements with the LEAST operational cost?
+*A. Create a standard workflow in AWS Step Functions. Implement a Wait for Callback pattern to wait for the validation steps to finish.
+B. Create an express workflow in AWS Step Functions. Implement a Wait for Callback pattern to wait for the validation steps to finish.
+C. Use AWS Lambda functions to implement the workflow. Use Amazon EventBridge to invoke the validation steps.
+D. Use Amazon Managed Workflows for Apache Airflow (Amazon MWAA) to implement the workflow.
+
+
+
+Q: A data engineer configures a large number of AWS Glue jobs that all start up around the same time. All the jobs run for less than 1 hour in the same subnet of the same VPC. All the AWS Glue jobs run on a G1.X worker type. Some of the jobs occasionally fail with the following error: "The specified subnet does not have enough free addresses to satisfy the request". What is the likely root cause of the error?
+*A. There are not enough IP addresses in the subnet.
+B. The G1.X worker type cannot access the subnet.
+C. AWS Glue does not have the correct IAM permissions to add additional IP addresses to the subnet.
+D. There are not enough IP addresses in the VPC.
+
+
+
+Q: A company runs an Apache Spark application every night in an Amazon EMR cluster. The company uses Amazon EC2 instances to supply compute capacity for the EMR cluster. The company deployed the Spark application in cluster mode. An error occurs in the Spark application. A log for the error is stored in the application's Spark driver standard error logs. A data engineer needs to investigate the error. Where can the data engineer find this error log?
+A. The engineer can connect to the web UI on the live cluster to see the YARN ResourceManager logs.
+B. The engineer can connect to the persistent application UI to see the first YARN container log in the Spark UI.
+*C. The engineer can connect to the Amazon EMR console to see the Amazon EMR step logs that are archived in Amazon S3.
+D. The engineer can connect to the primary node of the cluster by using SSH to see the Spark history server logs.
+
+
+
+Q: A company processes 500 GB of audience and advertising data daily, storing CSV files in Amazon S3 with schemas registered in AWS Glue Data Catalog. They need to convert these files to Apache Parquet format and store them in an S3 bucket. The solution requires a long-running workflow with 15 GiB memory capacity to process the data concurrently, followed by a correlation process that begins only after the first two processes complete. Which solution will meet these requirements with the LEAST operational overhead?
+A. Use Amazon Managed Workflows for Apache Airflow (Amazon MWAA) to orchestrate the workflow by using AWS Glue. Configure AWS Glue to begin the third process after the first two processes have finished.
+B. Use Amazon EMR to run each process in the workflow. Create an Amazon Simple Queue Service (Amazon SQS) queue to handle messages that indicate the completion of the first two processes. Configure an AWS Lambda function to process the SQS queue by running the third process.
+*C. Use AWS Glue workflows to run the first two processes in parallel. Ensure that the third process starts after the first two processes have finished.
+D. Use AWS Step Functions to orchestrate a workflow that uses multiple AWS Lambda functions. Ensure that the third process starts after the first two processes have finished.
+
+
+
+Q: A company needs to use Amazon Athena to analyze data that is in an Amazon S3 bucket. A data engineer needs to configure AWS Glue table partitions for year, month, and day. The data engineer needs to create the partitions every day to adjust to schema changes in the data. Which solution will meet these requirements?
+A. Use AWS Glue DataBrew to create the partitions for the AWS Glue table.
+B. Use an AWS Lambda function to create the partitions for the AWS Glue table.
+*C. Set partition projection properties for the AWS Glue table.
+D. Configure an AWS Glue crawler to run on a set schedule.
+
+
+
+Q: A hotel management company receives daily data files from each of its hotels. The company wants to upload its data to AWS. The company plans to use Amazon Athena to access the files. The company needs to protect the files from accidental deletion. The company will develop an application on its on-premises servers to automatically forward the files to a fully managed AWS ingestion service. Which solution will meet these requirements with the LEAST operational overhead?
+A. Use AWS DataSync to replicate data from the on-premises servers to Amazon Elastic File System (Amazon EFS). Configure automatic backups in AWS Backup.
+*B. Use the Amazon Kinesis Agent on the on-premises servers to send data to Amazon Data Firehose. Store the data in an Amazon S3 bucket that has versioning enabled.
+C. Use AWS Glue jobs to ingest data from the on-premises servers into Amazon RDS. Enable automated backups for data protection.
+D. Use a self-managed Apache Kafka agent on the on-premises servers to stream data to Amazon Managed Streaming for Apache Kafka (Amazon MSK). Store the data in an Amazon S3 bucket with versioning enabled.
+
+
+
+Q: A company wants to use Apache Spark jobs that run on an Amazon EMR cluster to process streaming data. The Spark jobs will transform and store the data in an Amazon S3 bucket. The company will use Amazon Athena to perform analysis. The company needs to optimize the data format for analytical queries. Which solutions will meet these requirements with the SHORTEST query times? (Choose two.)
+A. Use Avro format. Use AWS Glue Data Catalog to track schema changes.
+*B. Use ORC format. Use AWS Glue Data Catalog to track schema changes.
+C. Use Apache Parquet format. Use an external Amazon DynamoDB table to track schema changes.
+*D. Use Apache Parquet format. Use AWS Glue Data Catalog to track schema changes.
+E. Use ORC format. Store schema definitions in separate files in Amazon S3.
+
+
+
+Q: A data engineer must implement a data cataloging solution to track schema changes in an Amazon Redshift table. Which solution will meet these requirements?
+*A. Schedule an AWS Glue crawler to run every day on the table by using the Java Database Connectivity (JDBC) driver. Configure the crawler to update an AWS Glue Data Catalog.
+B. Use AWS DataSync to log the table metadata to an AWS Glue Data Catalog. Use an AWS Glue crawler to update the Data Catalog every day.
+C. Use the AWS Schema Conversion Tool (AWS SCT) to log the table metadata to an Apache Hive metastore. Use Amazon EventBridge Scheduler to update the metastore every day.
+D. Schedule an AWS Glue crawler to run every day on the table. Configure the crawler to update an Apache Hive metastore.
+
+
+
+Q: A data engineer is building a solution to detect sensitive information that is stored in a data lake across multiple Amazon S3 buckets. The solution must detect personally identifiable information (PII) that is in a proprietary data format. Which solution will meet these requirements with the LEAST operational overhead?
+*A. Use the AWS Glue Detect PII transform with specific patterns.
+B. Use Amazon Made with managed data identifiers.
+C. Use an AWS Lambda function with custom regular expressions.
+D. Use Amazon Athena with a SQL query to match the custom formats.
+
+
+
+Q: A data engineer is building a new data pipeline that stores metadata in an Amazon DynamoDB table. The data engineer must ensure that all items that are older than a specified age are removed from the DynamoDB table daily. Which solution will meet this requirement with the LEAST configuration effort?
+*A. Enable DynamoDB TTL on the DynamoDB table. Adjust the application source code to set the TTL attribute appropriately.
+B. Create an Amazon EventBridge rule that uses a daily cron expression to trigger an AWS Lambda function to delete items that are older than the specified age.
+C. Add a lifecycle configuration to the DynamoDB table that deletes items that are older than the specified age.
+D. Create a DynamoDB stream that has an AWS Lambda function that reacts to data modifications. Configure the Lambda function to delete items that are older than the specified age.
+
+
+
+Q: A company uses a data stream in Amazon Kinesis Data Streams to collect transactional data from multiple sources. The company uses an AWS Glue extract, transform, and load (ETL) pipeline to look for outliers in the data from the stream. When the workflow detects an outlier, it sends a notification to an Amazon Simple Notification Service (Amazon SNS) topic. The SNS topic initiates a second workflow to retrieve logs for the outliers and stores the logs in an Amazon S3 bucket. The company experiences delays in the notifications to the SNS topic during periods when the data stream is processing a high volume of data. When the company examines Amazon CloudWatch logs, the company notices a high value for the glue.driver.BlockManager.disk.diskSpaceUsed_MB metric when the traffic is high. The company must resolve this issue. Which solution will meet this requirement with the LEAST operational effort?
+A. Increase the number of data processing units (DPUs) in AWS Glue ETL jobs.
+B. Use Amazon EMR to manage the ETL pipeline instead of AWS Glue.
+C. Use AWS Step Functions to orchestrate a parallel workflow state.
+*D. Enable auto scaling for the AWS Glue ETL jobs.
+
+
+
+Q: A company has a data processing pipeline that runs multiple SQL queries in sequence against an Amazon Redshift cluster. The company merges with a second company. The original company modifies a query that aggregates sales revenue data to join sales tables from both companies. The sales table for the first company is named Table S1. The sales table for the second company is named Table S2. Table S1 contains 10 billion records. Table S2 contains 900 million records. The query becomes slow after the modification. A data engineer must improve the query performance. Which solutions will meet these requirements? (Choose two.)
+A. Use the KEY distribution style for both sales tables. Select a low cardinality column to use for the join.
+*B. Use the KEY distribution style for both sales tables. Select a high cardinality column to use for the join.
+C. Use the EVEN distribution style for Table S1. Use the ALL distribution style for Table S2.
+D. Use the Amazon Redshift query optimizer to review and select optimizations to implement.
+*E. Use Amazon Redshift Advisor to review and select optimizations to implement.
+
+
+
+Q: A gaming company uses AWS Glue to perform read and write operations on Apache Iceberg tables for real-time streaming data. The data in the Iceberg tables is in Apache Parquet format. The company is experiencing slow query performance. Which solutions will improve query performance? (Choose two.)
+A. Use AWS Glue Data Catalog to generate column-level statistics for the Iceberg tables on a schedule.
+*B. Use AWS Glue Data Catalog to automatically compact the Iceberg tables.
+C. Use AWS Glue Data Catalog to automatically optimize indexes for the Iceberg tables.
+*D. Use AWS Glue Data Catalog to enable copy-on-write for the Iceberg tables.
+E. Use AWS Glue Data Catalog to generate views for the Iceberg tables.
+
+
+
 Q: A company receives .csv files that contain physical address data. The data is in columns that have the following names: Door_No, Street_Name, City, and Zip_Code. The company wants to create a single column to store these values in the following format: Which solution will meet this requirement with the LEAST coding effort?
 IMG_Q: 1.png
 A. Use AWS Glue DataBrew to read the files. Use the NEST_TO_ARRAY transformation to create the new column.
@@ -2771,11 +2919,21 @@ D. Write a Lambda function in Python to read the files. Use the Python data dict
 
 
 
-Q: A company has a data pipeline that uses an Amazon RDS instance, AWS Glue jobs, and an Amazon S3 bucket. The RDS instance and AWS Glue jobs run in a private subnet of a VPC and in the same security group. A user made a change to the security group that prevents the AWS Glue jobs from connecting to the RDS instance. After the change, the security group contains a single rule that allows inbound SSH traffic from a specific IP address. The company must resolve the connectivity issue. Which solution will meet this requirement?
-*A. Add an inbound rule that allows all TCP traffic on all TCP ports. Set the security group as the source.
-B. Add an inbound rule that allows all TCP traffic on all UDP ports. Set the private IP address of the RDS instance as the source.
-C. Add an inbound rule that allows all TCP traffic on all TCP ports. Set the DNS name of the RIDS instance as the source.
-D. Replace the source of the existing SSH rule with the private IP address of the RDS instance. Create an outbound rule with the same source, destination, and protocol as the inbound SSH rule.
+Q: A company adds new data to a large CSV file in an Amazon S3 bucket every day. The file contains company sales data from the previous 5 years. The file currently includes more than 5,000 rows. The CSV file structure is shown below with sample data: The company needs to use Amazon Athena to run queries on the CSV file to fetch data from a specific time period. Which solution will meet this requirement MOST cost-effectively?
+IMG_Q: 2.png
+A. Write an Apache Spark script to convert the CSV data to JSON format. Create an AWS Glue job to run the script every day. Catalog the JSON data in AWS Glue. Run the Athena queries on the JSON data.
+*B. Use prefixes to partition the data in the S3 bucket. Use the SALE_DATE column to create a partition for each day. Catalog the data in AWS Glue and ensure that the partitions are added. Update the Athena queries to use the new partitions.
+C. Launch an Amazon EMR cluster. Specify AWS Glue Data Catalog as the default Apache Hive metastore. Use Presto in Trino to run queries on the data.
+D. Create an Amazon RDS database. Create a table named SALES that matches the schema of the CSV file. Create an index on the SALE_DATE column. Create an AWS Lambda function to load the CSV data into the RDS database. Use S3 Event Notifications to invoke the Lambda function.
+
+
+
+Q: A ride-sharing company stores records for all rides in an Amazon DynamoDB table. The table includes the following columns and types of values: The table currently contains billions of items. The table is partitioned by RideID and uses TripStartTime as the sort key. The company wants to use the data to build a personal interface to give drivers the ability to view the rides that each driver has completed, based on RideStatus. The solution must access the necessary data without scanning the entire table. Which solution will meet these requirements?
+IMG_Q: 3.png
+A. Create a local secondary index (LSI) on DriverID.
+B. Create a global secondary index (GSI) that uses RiderID as the partition key and RideStatus as the sort key.
+*C. Create a global secondary index (GSI) that uses DriverID as the partition key and RideStatus as the sort key.
+D. Create a filter expression that uses RiderID and RideStatus.
 
 
         `;
@@ -3257,7 +3415,7 @@ function calculateResults(timeExpired = false) {
     const initialScore = correctAnswers * scorePerQuestion;
     const score = Math.round(initialScore); // تقريب لأقرب عدد صحيح فقط
     const percentage = Math.round((correctAnswers / totalQuestions) * 100); // النسبة المئوية الصحيحة
-    const passed = score >= 700;
+    const passed = score >= 720;
     
     // Display results
     let timeText;
